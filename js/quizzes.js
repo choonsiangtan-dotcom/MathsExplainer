@@ -147,7 +147,7 @@
       {
         q: 'Without using a calculator, what is the exact value of <strong>cos 30°</strong>?',
         svg: '<svg viewBox="0 0 280 175"><rect width="280" height="175" fill="#fffdf8"/>' +
-          '<polygon points="75,145 195,145 195,35" fill="rgba(124,58,237,0.1)" stroke="#7c3aed" stroke-width="2.5"/>' +
+          '<polygon points="75,145 195,145 195,35" fill="rgba(13,148,136,0.1)" stroke="#0d9488" stroke-width="2.5"/>' +
           '<text x="172" y="75" font-size="12" font-weight="800" fill="#b45309">30°</text>' +
           '<text x="115" y="88" font-size="13" font-weight="800" fill="#2563eb">2</text>' +
           '<text x="204" y="95" font-size="13" font-weight="800" fill="#0fa968">√3</text>' +
@@ -165,7 +165,7 @@
       {
         q: 'Calculate the exact value of <strong>2 tan 45° − 2 cos 60°</strong> without a calculator.',
         svg: '<svg viewBox="0 0 280 175"><rect width="280" height="175" fill="#fffdf8"/>' +
-          '<text x="140" y="92" text-anchor="middle" font-size="18" font-weight="800" fill="#7c3aed">2 tan 45° − 2 cos 60°</text></svg>',
+          '<text x="140" y="92" text-anchor="middle" font-size="18" font-weight="800" fill="#0d9488">2 tan 45° − 2 cos 60°</text></svg>',
         options: ['1', '0', '2', '<span class="math">' + surd('3') + '</span>'],
         answer: 0,
         hint: 'Substitute tan 45° = 1 and cos 60° = 1/2.',

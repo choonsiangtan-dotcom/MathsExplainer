@@ -16,4 +16,4 @@ Always-on quality & bug-prevention rules for this **Form 3 Mathematics (KSSM)** 
 
 3. **Zero-Install Offline Compatibility & Palette**
    - Keep `file:///` compatibility: use classic `<script defer>` scripts under `window.TrigLab` (never `<script type="module">`).
-   - Preserve color coding: Opposite `#F04E45` (`--opp`), Adjacent `#0FA968` (`--adj`), Hypotenuse `#2563EB` (`--hyp`), Angle $\theta$ `#F59E0B` (`--ang`), Accent `#7C3AED` (`--violet`).
+   - Preserve color coding: Opposite `#F04E45` (`--opp`), Adjacent `#0FA968` (`--adj`), Hypotenuse `#2563EB` (`--hyp`), Angle $\theta$ `#F59E0B` (`--ang`), Accent `#0D9488` (`--violet` token / teal).

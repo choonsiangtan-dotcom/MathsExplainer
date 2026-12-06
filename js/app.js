@@ -252,10 +252,24 @@
     }
   }
 
+  function initBeamToggle() {
+    var btn = document.getElementById('btn-toggle-beam');
+    var beam = document.getElementById('river-qr');
+    if (!btn || !beam) return;
+    btn.addEventListener('click', function () {
+      var paused = beam.classList.toggle('paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', paused ? 'Play sightline animation' : 'Pause sightline animation');
+      btn.textContent = paused ? 'Play' : 'Pause';
+      window.TrigLab.Audio.playClick();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeaderControls();
     initScrollProgressAndSpy();
     initRevealObserver();
+    initBeamToggle();
     initChapterVideos();
     if (window.TrigLab.Diagrams) window.TrigLab.Diagrams.initAll();
     if (window.TrigLab.Examples) window.TrigLab.Examples.initAll();

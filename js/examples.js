@@ -75,7 +75,7 @@
           '<text x="13" y="42" font-size="11.5" font-weight="800">D</text><text x="118" y="42" font-size="11.5" font-weight="800">E</text><text x="118" y="158" font-size="11.5" font-weight="800">F</text>' +
           '<text x="48" y="62" font-size="11.5" font-weight="800" fill="#b45309">x</text><text x="98" y="122" font-size="11.5" font-weight="800" fill="#b45309">y</text>' +
           '<text x="142" y="24" font-size="11.5" font-weight="800" fill="#556070">(b)</text>' +
-          '<polygon points="221,53 165,95 207,151" fill="rgba(124,58,237,0.1)" stroke="#7c3aed" stroke-width="2.2"/>' +
+          '<polygon points="221,53 165,95 207,151" fill="rgba(13,148,136,0.1)" stroke="#0d9488" stroke-width="2.2"/>' +
           '<polyline points="173.8,88.4 180.4,97.2 171.6,103.8" fill="none" stroke="#161b26" stroke-width="1.6"/>' +
           '<path d="M193.8,133.4 A22,22 0 0,1 210.1,129.2" fill="none" stroke="#f59e0b" stroke-width="1.8"/>' +
           '<path d="M196.2,136.6 A18,18 0 0,1 209.6,133.2" fill="none" stroke="#f59e0b" stroke-width="1.6"/>' +
@@ -206,7 +206,7 @@
         label: 'Example 11 (p. 119)',
         prompt: 'Calculate the exact values below without using a calculator (parts a–e).',
         svg: '<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#fffdf8"/>' +
-          '<text x="160" y="45" text-anchor="middle" font-size="15" font-weight="800" fill="#7c3aed">Special Angles Cheat Sheet</text>' +
+          '<text x="160" y="45" text-anchor="middle" font-size="15" font-weight="800" fill="#0d9488">Special Angles Cheat Sheet</text>' +
           '<text x="160" y="82" text-anchor="middle" font-size="13" font-weight="700">sin 30° = 1/2   |   cos 30° = √3/2   |   tan 30° = 1/√3</text>' +
           '<text x="160" y="112" text-anchor="middle" font-size="13" font-weight="700">sin 45° = 1/√2  |   cos 45° = 1/√2   |   tan 45° = 1</text>' +
           '<text x="160" y="142" text-anchor="middle" font-size="13" font-weight="700">sin 60° = √3/2  |   cos 60° = 1/2    |   tan 60° = √3</text></svg>',
