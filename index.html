@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skyline Lab — Chapter 5: Trigonometric Ratios (Form 3 Mathematics)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       STICKY HEADER & CHAPTER PROGRESS BAR
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#hero">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 20 21 20 21 5 3 20" />
+            <polyline points="16 20 16 15 21 15" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Skyline Lab</strong>
+          <span>Form 3 · Ch. 5 Trig Ratios</span>
+        </div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Chapter Sections">
+        <a class="nav-pill active" href="#hero">Intro</a>
+        <a class="nav-pill" href="#ch1">1. Sides</a>
+        <a class="nav-pill" href="#ch2">2. Ratios</a>
+        <a class="nav-pill" href="#ch3">3. Angle Impact</a>
+        <a class="nav-pill quiz-pill" href="#quiz-1">Quiz 1</a>
+        <a class="nav-pill" href="#ch4">4. Special Angles</a>
+        <a class="nav-pill" href="#ch5">5. Calculator</a>
+        <a class="nav-pill" href="#ch6">6. 2D &amp; 3D Lab</a>
+        <a class="nav-pill quiz-pill" href="#quiz-2">Quiz 2</a>
+        <a class="nav-pill" href="#summary">Summary</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-wordbank" class="icon-btn" type="button" aria-expanded="false">
+          <span>EN / BM</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound effects">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Sound On</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="scroll-progress" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Collapsible Bilingual Word Bank Drawer (KSSM p. 107) -->
+  <aside id="wordbank-drawer" class="wordbank-drawer" aria-label="Bilingual Word Bank">
+    <div class="wb-head">
+      <h4>📖 Word Bank / Istilah Matematik (KSSM p. 107)</h4>
+      <button id="btn-close-wb" class="btn btn-sm btn-secondary" type="button">✕</button>
+    </div>
+    <div class="wb-body">
+      <div class="wb-toggle-row">
+        <span>Show inline BM tags across lessons</span>
+        <button id="btn-toggle-bm" class="btn btn-sm btn-violet" type="button">Off</button>
+      </div>
+      <div class="wb-grid">
+        <div class="wb-item"><strong>degree</strong><span>darjah</span></div>
+        <div class="wb-item"><strong>hypotenuse</strong><span>hipotenus</span></div>
+        <div class="wb-item"><strong>sine (sin)</strong><span>sinus (sin)</span></div>
+        <div class="wb-item"><strong>cosine (cos)</strong><span>kosinus (kos)</span></div>
+        <div class="wb-item"><strong>tangent (tan)</strong><span>tangen (tan)</span></div>
+        <div class="wb-item"><strong>Pythagoras theorem</strong><span>teorem Pythagoras</span></div>
+        <div class="wb-item"><strong>opposite side</strong><span>sisi bertentangan</span></div>
+        <div class="wb-item"><strong>adjacent side</strong><span>sisi bersebelahan</span></div>
+        <div class="wb-item"><strong>acute angle</strong><span>sudut tirus</span></div>
+        <div class="wb-item"><strong>right-angled triangle</strong><span>segitiga bersudut tegak</span></div>
+        <div class="wb-item"><strong>trigonometric ratio</strong><span>nisbah trigonometri</span></div>
+        <div class="wb-item"><strong>constant</strong><span>malar / pemalar</span></div>
+        <div class="wb-item"><strong>surd</strong><span>surd</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION: REAL-WORLD SPARK & AL-BATTANI (pp. 106-107)
+         ==================================================================== -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="chapter-badge">Chapter 5 · Section 5.1 (pp. 106–127)</div>
+            <h1>Trigonometric Ratios:<br />Measuring the Unreachable</h1>
+            <p class="hero-sub">
+              How do surveyors measure the width of a raging river, the height of the Petronas Twin Towers, or the distance to a ship at sea without ever stretching a tape measure across? They turn <strong>angles into ratios</strong> using right-angled triangles.
+            </p>
+
+            <div class="color-legend" aria-label="Diagram Color Code">
+              <span class="pill-opp">● Opposite <span class="bm-tag">sisi bertentangan</span></span>
+              <span class="pill-adj">● Adjacent <span class="bm-tag">sisi bersebelahan</span></span>
+              <span class="pill-hyp">● Hypotenuse <span class="bm-tag">hipotenus</span></span>
+              <span class="pill-ang">● Acute Angle θ <span class="bm-tag">sudut tirus</span></span>
+            </div>
+
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#ch1">Start Exploring ↓</a>
+              <a class="btn btn-secondary" href="#quiz-1">Jump to Quiz 1</a>
+            </div>
+
+            <div id="era-card" class="era-card">
+              <button id="era-toggle" class="era-toggle" type="button" aria-expanded="false">
+                <span>🧭 Exploring Era: Meet Al-Battani, Father of Trigonometry (p. 107)</span>
+                <span id="era-chevron">▼</span>
+              </button>
+              <div class="era-content">
+                <p>
+                  <strong>Al-Battani</strong> (Muhammad Ibn Jabir Ibn Sinan Abu Abdullah) was born in Battan, Damascus. An Arab prince, renowned astronomer, and Islamic mathematician, he received his early science education from his father Jabir Ibn San’an. He dramatically advanced trigonometry and was the <strong>first to compile the table of cotangents</strong>!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Motion Diagram 0: River Theodolite Lab -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">🌊 Live Theodolite: Measure the River (p. 106)</div>
+              <span class="pill-ang mono" id="hero-angle-badge">θ = 52°</span>
+            </div>
+            <div class="svg-stage">
+              <svg id="svg-river" viewBox="0 0 540 310" role="img" aria-label="Interactive river width surveyor using a theodolite">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#e0f2fe" />
+                    <stop offset="100%" stop-color="#f8fafc" />
+                  </linearGradient>
+                  <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="50%" stop-color="#0ea5e9" />
+                    <stop offset="100%" stop-color="#0284c7" />
+                  </linearGradient>
+                </defs>
+                <rect width="540" height="310" fill="url(#skyGrad)" />
+                <!-- Far Bank & Tree at R -->
+                <rect x="0" y="68" width="540" height="22" fill="#86efac" />
+                <!-- River Water -->
+                <rect x="0" y="90" width="540" height="125" fill="url(#riverGrad)" opacity="0.88" />
+                <path d="M20 130 Q80 122 140 130 T260 130 T380 130 T500 130" fill="none" stroke="#bae6fd" stroke-width="2" opacity="0.65" />
+                <path d="M50 175 Q110 167 170 175 T290 175 T410 175" fill="none" stroke="#bae6fd" stroke-width="2" opacity="0.5" />
+                <!-- Near Bank -->
+                <rect x="0" y="215" width="540" height="95" fill="#bbf7d0" />
+                <rect x="0" y="215" width="540" height="8" fill="#4ade80" />
+
+                <!-- Reference Tree R (x=370, y=90) -->
+                <g transform="translate(370, 90)">
+                  <rect x="-5" y="-26" width="10" height="26" rx="2" fill="#78350f" />
+                  <circle cx="0" cy="-38" r="22" fill="#16a34a" />
+                  <circle cx="-12" cy="-32" r="14" fill="#22c55e" />
+                  <circle cx="12" cy="-32" r="14" fill="#22c55e" />
+                  <circle cx="0" cy="0" r="5" fill="#f04e45" />
+                </g>
+
+                <!-- Dynamic Triangle P-Q-R -->
+                <polygon id="river-tri" points="370,225 170,225 370,90" fill="rgba(245, 158, 11, 0.14)" />
+                <!-- Right Angle Square at P -->
+                <polyline points="354,225 354,209 370,209" fill="none" stroke="#161b26" stroke-width="2" />
+                <!-- Adjacent Base PQ -->
+                <line id="river-pq" x1="170" y1="225" x2="370" y2="225" stroke="#0fa968" stroke-width="4.5" stroke-linecap="round" />
+                <!-- Opposite Width PR -->
+                <line id="river-pr" x1="370" y1="225" x2="370" y2="90" stroke="#f04e45" stroke-width="4.5" stroke-linecap="round" />
+                <!-- Hypotenuse Sightline QR -->
+                <line id="river-qr" class="animated-beam" x1="170" y1="225" x2="370" y2="90" stroke="#2563eb" stroke-width="3" />
+
+                <!-- Angle Arc at Q -->
+                <path id="river-arc" d="" fill="rgba(245,158,11,0.3)" stroke="#f59e0b" stroke-width="2.5" />
+
+                <!-- Theodolite & Surveyor at Q -->
+                <g id="river-theodolite" transform="translate(170, 225)">
+                  <line x1="0" y1="0" x2="-10" y2="26" stroke="#b45309" stroke-width="3" />
+                  <line x1="0" y1="0" x2="10" y2="26" stroke="#b45309" stroke-width="3" />
+                  <circle cx="0" cy="-4" r="7" fill="#f59e0b" stroke="#1e293b" stroke-width="2" />
+                </g>
+
+                <!-- Vertex Labels -->
+                <text x="382" y="232" font-size="15" font-weight="800" fill="#161b26">P</text>
+                <text id="river-q-lbl" x="150" y="232" font-size="15" font-weight="800" fill="#161b26">Q</text>
+                <text x="382" y="96" font-size="15" font-weight="800" fill="#161b26">R</text>
+                <text id="river-theta-lbl" x="206" y="216" font-size="14" font-weight="800" fill="#b45309">θ</text>
+
+                <!-- Side Length Pills inside SVG -->
+                <g id="river-pq-tag" transform="translate(270, 248)">
+                  <rect x="-50" y="-12" width="100" height="22" rx="11" fill="#ecfdf4" stroke="#0fa968" />
+                  <text id="river-pq-txt" x="0" y="3" text-anchor="middle" font-size="12" font-weight="800" fill="#0fa968">PQ = 25 m</text>
+                </g>
+                <g transform="translate(446, 158)">
+                  <rect x="-66" y="-13" width="132" height="26" rx="13" fill="#fff0ef" stroke="#f04e45" />
+                  <text id="river-pr-txt" x="0" y="4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#f04e45">PR = 32.0 m</text>
+                </g>
+              </svg>
+            </div>
+            <div class="controls-bar">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Theodolite Angle (θ)</span>
+                  <span class="mono c-ang" id="hero-theta-val">52°</span>
+                </div>
+                <input id="hero-theta" type="range" min="18" max="74" value="52" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Bank Distance (PQ)</span>
+                  <span class="mono c-adj" id="hero-pq-val">25 m</span>
+                </div>
+                <input id="hero-pq" type="range" min="12" max="50" value="25" />
+              </div>
+            </div>
+            <div class="readout-row">
+              <div class="readout-box">
+                <div class="lbl">Formula Used</div>
+                <div class="val c-opp">PR = PQ · tan θ</div>
+              </div>
+              <div class="readout-box">
+                <div class="lbl">tan θ</div>
+                <div class="val c-ang" id="hero-tan-out">1.280</div>
+              </div>
+              <div class="readout-box">
+                <div class="lbl">River Width (PR)</div>
+                <div class="val c-opp" id="hero-width-out">32.0 m</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 1: OPPOSITE, ADJACENT & HYPOTENUSE (pp. 108-109)
+         ==================================================================== -->
+    <section id="ch1" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge">Chapter 1 · Textbook pp. 108–109</div>
+            <h2>Opposite, Adjacent &amp; Hypotenuse</h2>
+            <div style="margin-top:12px;">
+              <button id="btn-open-ch1-video" class="btn btn-violet" type="button">
+                🎬 Watch Video Explainer (1:34 · Voiceover)
+              </button>
+            </div>
+          </div>
+          <div class="standard-pill">
+            <strong>Learning Standard</strong>
+            Identify the opposite side and adjacent side based on an acute angle in a right-angled triangle.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Motion Diagram 1: Angle-Swap Morphing Triangle -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">🎯 Motion Lab 1: Angle-Swap Sightline</div>
+              <div class="tab-group" id="swap-orient-tabs">
+                <button class="tab-btn active" data-orient="std" type="button">Standard</button>
+                <button class="tab-btn" data-orient="rot" type="button">Tilted</button>
+                <button class="tab-btn" data-orient="flip" type="button">Flipped</button>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="svg-angle-swap" viewBox="0 0 520 300" role="img" aria-label="Interactive right triangle showing opposite and adjacent sides swap when acute angle changes">
+                <rect width="520" height="300" fill="#fffdf8" />
+                <g id="swap-grid" opacity="0.35"></g>
+                <polygon id="swap-fill" points="110,235 410,235 110,65" fill="rgba(245,158,11,0.09)" />
+                <path id="swap-right-mark" d="" fill="none" stroke="#161b26" stroke-width="2.2" />
+                <path id="swap-arc" d="" fill="rgba(245,158,11,0.32)" stroke="#f59e0b" stroke-width="2.5" />
+
+                <!-- Sightline pulse from active acute angle to opposite side -->
+                <line id="swap-beam" class="animated-beam" x1="410" y1="235" x2="110" y2="150" stroke="#f04e45" stroke-width="2.2" opacity="0.7" />
+
+                <!-- 3 Colored Sides -->
+                <line id="swap-side-hyp" x1="110" y1="65" x2="410" y2="235" stroke="#2563eb" stroke-width="6" stroke-linecap="round" />
+                <line id="swap-side-pq" x1="110" y1="65" x2="110" y2="235" stroke="#f04e45" stroke-width="6" stroke-linecap="round" />
+                <line id="swap-side-qr" x1="110" y1="235" x2="410" y2="235" stroke="#0fa968" stroke-width="6" stroke-linecap="round" />
+
+                <!-- Vertices -->
+                <text id="swap-lbl-p" x="92" y="60" font-size="17" font-weight="800" fill="#161b26">P</text>
+                <text id="swap-lbl-q" x="92" y="252" font-size="17" font-weight="800" fill="#161b26">Q</text>
+                <text id="swap-lbl-r" x="422" y="246" font-size="17" font-weight="800" fill="#161b26">R</text>
+                <text id="swap-lbl-ang" x="358" y="222" font-size="15" font-weight="800" fill="#b45309">x</text>
+
+                <!-- Floating Role Pills -->
+                <g id="swap-pill-hyp">
+                  <rect x="-56" y="-13" width="112" height="26" rx="13" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+                  <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb">Hypotenuse (PR)</text>
+                </g>
+                <g id="swap-pill-pq">
+                  <rect x="-56" y="-13" width="112" height="26" rx="13" fill="#fff0ef" stroke="#f04e45" stroke-width="1.5" />
+                  <text id="swap-txt-pq" x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#f04e45">Opposite (PQ)</text>
+                </g>
+                <g id="swap-pill-qr">
+                  <rect x="-56" y="-13" width="112" height="26" rx="13" fill="#ecfdf4" stroke="#0fa968" stroke-width="1.5" />
+                  <text id="swap-txt-qr" x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#0fa968">Adjacent (QR)</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="controls-bar">
+              <span style="font-weight:800; font-size:0.88rem;">Choose Reference Acute Angle:</span>
+              <button id="btn-ref-r" class="btn btn-sm btn-primary" type="button">∠PRQ (x)</button>
+              <button id="btn-ref-p" class="btn btn-sm btn-secondary" type="button">∠QPR (y)</button>
+            </div>
+          </div>
+
+          <!-- Concept Explanation -->
+          <div class="card">
+            <h3>The Golden Rule of Side Names</h3>
+            <p>
+              In any right-angled triangle, the longest side opposite the <span class="mono">90°</span> angle is <strong>always</strong> the <span class="pill-hyp">Hypotenuse</span>. It never moves!
+            </p>
+            <p>
+              However, the other two sides swap identities depending on which <span class="pill-ang">acute angle <span class="bm-tag">sudut tirus</span></span> you stand at:
+            </p>
+            <ul style="padding-left:18px; margin:0 0 14px;">
+              <li style="margin-bottom:8px;">
+                <span class="pill-opp">Opposite Side</span>: Look directly across the triangle from your reference angle.
+              </li>
+              <li>
+                <span class="pill-adj">Adjacent Side</span>: Sits right next to your reference angle (forming the angle together with the hypotenuse).
+              </li>
+            </ul>
+
+            <div class="callout">
+              <div class="callout-title">💡 Textbook Tips (p. 108)</div>
+              <p style="margin:0;">
+                An <strong>acute angle</strong> satisfies <span class="mono">0° &lt; θ &lt; 90°</span>. In right-angled <span class="mono">△PQR</span>, the two acute angles always sum to <span class="mono">x + y = 90°</span>!
+              </p>
+            </div>
+
+            <div class="callout info" style="margin-bottom:0;">
+              <div class="callout-title">🏙️ Real-World Hook: Petronas Twin Towers</div>
+              <p style="margin:0;">
+                Knowing your ground distance <span class="c-adj">s (adjacent)</span> and the angle of elevation up to the spire lets you calculate the tower height <span class="c-opp">t (opposite)</span> without climbing it!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Example 1 Placeholder -->
+        <div id="example-ch1"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 2: SINE, COSINE & TANGENT — WHY SIZE DOESN'T MATTER (pp. 110-111)
+         ==================================================================== -->
+    <section id="ch2" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge">Chapter 2 · Brainstorming 1 &amp; Definitions (pp. 110–111)</div>
+            <h2>Sine, Cosine &amp; Tangent: Why Size Doesn't Matter</h2>
+            <div style="margin-top:12px;">
+              <button id="btn-open-ch2-video" class="btn btn-violet" type="button">
+                🎬 Watch Video Explainer (2:01 · Voiceover)
+              </button>
+            </div>
+          </div>
+          <div class="standard-pill">
+            <strong>Learning Standard (p. 110)</strong>
+            Make and verify the conjecture about the relationship between acute angles and the ratios of the sides of right-angled triangles, and hence define sine, cosine and tangent.
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:0; margin-bottom:22px;">
+          <div class="callout-title">🔍 Inquiry Question (p. 110)</div>
+          What is the relationship between <span class="c-ang">acute angles <span class="bm-tag">sudut tirus</span></span> and the <span class="c-vio">ratios of the sides <span class="bm-tag">nisbah trigonometri</span></span> of <span class="mono">right-angled triangles</span>?<span class="bm-tag">segitiga bersudut tegak</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Motion Diagram 2: Brainstorming 1 Nested Triangles Scaling Lab -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">📐 Motion Lab 2: Brainstorming 1 Scaling Proof (p. 110)</div>
+              <span class="pill-adj mono" id="scale-const-badge">RATIOS LOCKED!</span>
+            </div>
+            <div class="svg-stage">
+              <svg id="svg-scaling" viewBox="0 0 540 320" role="img" aria-label="Interactive nested similar right triangles PQ1R1, PQ2R2, PQ3R3, and PQR showing constant trigonometric ratios">
+                <rect width="540" height="320" fill="#fffdf8" />
+                <g id="scale-grid"></g>
+                <!-- Fixed Angle Pill -->
+                <rect x="16" y="14" width="164" height="26" rx="13" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" />
+                <text x="98" y="31" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">Fixed ∠QPR (36.87°)</text>
+
+                <!-- Reference nested parallel cuts R1Q1, R2Q2, R3Q3, RQ (drawn by JS) -->
+                <g id="scale-cuts"></g>
+                <!-- Full Outer Reference Triangle PQR (16x12 units -> 20px/unit: P=(80,270), Q=(400,270), R=(400,30)) -->
+                <polygon points="80,270 400,270 400,30" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5 4" />
+                <!-- Active Scaled Triangle -->
+                <polygon id="scale-poly" points="80,270 160,270 160,210" fill="rgba(37,99,235,0.09)" />
+                <line id="scale-adj" x1="80" y1="270" x2="160" y2="270" stroke="#0fa968" stroke-width="5" stroke-linecap="round" />
+                <line id="scale-opp" x1="160" y1="270" x2="160" y2="210" stroke="#f04e45" stroke-width="5" stroke-linecap="round" />
+                <line id="scale-hyp" x1="80" y1="270" x2="160" y2="210" stroke="#2563eb" stroke-width="5" stroke-linecap="round" />
+                <polyline id="scale-rt" points="148,270 148,258 160,258" fill="none" stroke="#161b26" stroke-width="2" />
+                <path d="M106,270 A26,26 0 0,0 100.8,254.4 L80,270 Z" fill="rgba(245,158,11,0.34)" stroke="#f59e0b" stroke-width="2.2" />
+
+                <!-- Fixed Vertex P & Angle Arc Label -->
+                <text x="64" y="286" font-size="13.5" font-weight="800" fill="#161b26">P</text>
+                <text x="112" y="264" font-size="13" font-weight="800" fill="#b45309">θ</text>
+
+                <!-- Dynamic Active Side Length Labels -->
+                <text id="scale-lbl-opp" x="172" y="244" font-size="13" font-weight="800" fill="#f04e45">3</text>
+                <text id="scale-lbl-adj" x="120" y="308" text-anchor="middle" font-size="13" font-weight="800" fill="#0fa968">4</text>
+                <text id="scale-lbl-hyp" x="108" y="228" font-size="13" font-weight="800" fill="#2563eb">5</text>
+              </svg>
+            </div>
+
+            <div class="controls-bar">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Triangle Scale Factor (k)</span>
+                  <span class="mono c-hyp" id="scale-k-val">k = 1 (3-4-5)</span>
+                </div>
+                <input id="scale-slider" type="range" min="1" max="4" step="0.1" value="1" />
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-primary scale-snap" data-k="1" type="button">△PQ₁R₁ (k=1)</button>
+                <button class="btn btn-sm btn-secondary scale-snap" data-k="2" type="button">△PQ₂R₂ (k=2)</button>
+                <button class="btn btn-sm btn-secondary scale-snap" data-k="3" type="button">△PQ₃R₃ (k=3)</button>
+                <button class="btn btn-sm btn-secondary scale-snap" data-k="4" type="button">△PQR (k=4)</button>
+              </div>
+            </div>
+
+            <div class="pythagoras-readout">
+              <span>💡 Tips (p. 110) · Pythagoras Theorem <span class="bm-tag">teorem Pythagoras</span>:</span>
+              <span class="mono c-hyp" id="scale-pyth-out">PR₁ = √(4² + 3²) = √25 = 5</span>
+            </div>
+          </div>
+
+          <!-- Constant Ratio Conjecture + Live Ratio Gauges + Discussion + Bulletin -->
+          <div class="card">
+            <h3>Constant Ratio Conjecture (p. 111)</h3>
+            <p>
+              Given a fixed <span class="c-ang">acute angle <span class="bm-tag">sudut tirus</span></span> in right-angled triangles of different sizes:
+              (a) <span class="c-opp">opp</span>/<span class="c-hyp">hyp</span>, (b) <span class="c-adj">adj</span>/<span class="c-hyp">hyp</span>, and (c) <span class="c-opp">opp</span>/<span class="c-adj">adj</span> are all <strong>constant</strong>.<span class="bm-tag">malar / pemalar</span>
+              Size does not change the ratios; only changing the acute angle changes them!
+            </p>
+
+            <div class="gauge-list">
+              <div class="gauge-item">
+                <div class="gauge-top">
+                  <span>sin ∠QPR = <span class="c-opp" id="scale-sin-frac">3 / 5</span></span>
+                  <span class="mono c-opp" id="scale-sin-dec">= 0.6000</span>
+                </div>
+                <div class="gauge-track"><div class="gauge-bar sin" style="width:60%"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-top">
+                  <span>cos ∠QPR = <span class="c-adj" id="scale-cos-frac">4 / 5</span></span>
+                  <span class="mono c-adj" id="scale-cos-dec">= 0.8000</span>
+                </div>
+                <div class="gauge-track"><div class="gauge-bar cos" style="width:80%"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-top">
+                  <span>tan ∠QPR = <span class="c-ang" id="scale-tan-frac">3 / 4</span></span>
+                  <span class="mono c-ang" id="scale-tan-dec">= 0.7500</span>
+                </div>
+                <div class="gauge-track"><div class="gauge-bar tan" style="width:75%"></div></div>
+              </div>
+            </div>
+
+            <div class="callout" style="margin-top:16px;">
+              <div class="callout-title" style="justify-content:space-between;">
+                <span>💬 Discussion (p. 110)</span>
+                <button id="ch2-disc-btn" class="btn btn-sm btn-secondary" type="button" aria-expanded="false">Show Answers</button>
+              </div>
+              <ol style="margin:4px 0 0; padding-left:18px; font-size:0.86rem;">
+                <li>What is the pattern of your answer to opp/hyp, adj/hyp, and opp/adj?</li>
+                <li>What happens if the size of the angle is changed? Justify your answer.</li>
+              </ol>
+              <div id="ch2-disc-ans" hidden style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--ang-border); font-size:0.85rem;">
+                <strong>(1) Pattern:</strong> All four triangles simplify to the exact same constants (<span class="mono">0.6</span>, <span class="mono">0.8</span>, <span class="mono">0.75</span>).<br />
+                <strong>(2) Changing the angle:</strong> The ratios change! Tilting <span class="c-ang">∠QPR</span> alters the triangle's shape, changing how <span class="c-opp">Opp</span> and <span class="c-adj">Adj</span> compare to <span class="c-hyp">Hyp</span>.
+              </div>
+            </div>
+
+            <div class="callout tip" style="margin-top:12px; margin-bottom:0;">
+              <div class="callout-title">🏛️ Bulletin: Origin of "Trigonometry" (p. 111)</div>
+              From Greek words: <strong>Trigonon</strong> = triangle, <strong>Metron</strong> = to measure.
+            </div>
+          </div>
+        </div>
+
+        <!-- Brainstorming 1 Verification Table (p. 110) -->
+        <div class="card" style="margin-top:22px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <h3 style="margin:0;">📊 Brainstorming 1 Comparison Table: Four Nested Right Triangles</h3>
+            <span style="font-size:0.84rem; color:var(--ink-muted); font-weight:600;">Click any row to snap Motion Lab 2 to that cut</span>
+          </div>
+          <div class="ratio-table-wrap">
+            <table class="ratio-table">
+              <thead>
+                <tr>
+                  <th>Triangle</th>
+                  <th>Scale (k)</th>
+                  <th class="c-opp">Opposite (RₖQₖ)</th>
+                  <th class="c-adj">Adjacent (PQₖ)</th>
+                  <th class="c-hyp">Hypotenuse (PRₖ)</th>
+                  <th class="c-opp">Opp / Hyp (sin)</th>
+                  <th class="c-adj">Adj / Hyp (cos)</th>
+                  <th class="c-ang">Opp / Adj (tan)</th>
+                </tr>
+              </thead>
+              <tbody id="scale-ratio-tbody">
+                <tr class="active-row" data-k="1">
+                  <td><strong>△PQ₁R₁</strong></td>
+                  <td class="mono">1</td>
+                  <td class="mono c-opp">3</td>
+                  <td class="mono c-adj">4</td>
+                  <td class="mono c-hyp">5</td>
+                  <td class="mono">3/5 = <strong>0.6</strong></td>
+                  <td class="mono">4/5 = <strong>0.8</strong></td>
+                  <td class="mono">3/4 = <strong>0.75</strong></td>
+                </tr>
+                <tr data-k="2">
+                  <td><strong>△PQ₂R₂</strong></td>
+                  <td class="mono">2</td>
+                  <td class="mono c-opp">6</td>
+                  <td class="mono c-adj">8</td>
+                  <td class="mono c-hyp">10</td>
+                  <td class="mono">6/10 = 3/5 = <strong>0.6</strong></td>
+                  <td class="mono">8/10 = 4/5 = <strong>0.8</strong></td>
+                  <td class="mono">6/8 = 3/4 = <strong>0.75</strong></td>
+                </tr>
+                <tr data-k="3">
+                  <td><strong>△PQ₃R₃</strong></td>
+                  <td class="mono">3</td>
+                  <td class="mono c-opp">9</td>
+                  <td class="mono c-adj">12</td>
+                  <td class="mono c-hyp">15</td>
+                  <td class="mono">9/15 = 3/5 = <strong>0.6</strong></td>
+                  <td class="mono">12/15 = 4/5 = <strong>0.8</strong></td>
+                  <td class="mono">9/12 = 3/4 = <strong>0.75</strong></td>
+                </tr>
+                <tr data-k="4">
+                  <td><strong>△PQR</strong></td>
+                  <td class="mono">4</td>
+                  <td class="mono c-opp">12</td>
+                  <td class="mono c-adj">16</td>
+                  <td class="mono c-hyp">20</td>
+                  <td class="mono">12/20 = 3/5 = <strong>0.6</strong></td>
+                  <td class="mono">16/20 = 4/5 = <strong>0.8</strong></td>
+                  <td class="mono">12/16 = 3/4 = <strong>0.75</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SOH CAH TOA Definition Cards -->
+        <div class="grid-3" style="margin-top:24px;">
+          <div class="formula-card">
+            <span class="formula-tag pill-opp">SOH · SINE <span class="bm-tag">sinus (sin)</span></span>
+            <div class="math" style="justify-content:center; font-size:1.02rem;">
+              <span>sin θ =</span>
+              <span class="frac">
+                <span class="num c-opp">opposite side <span class="bm-tag">sisi bertentangan</span></span>
+                <span class="den c-hyp">hypotenuse <span class="bm-tag">hipotenus</span></span>
+              </span>
+            </div>
+          </div>
+          <div class="formula-card">
+            <span class="formula-tag pill-adj">CAH · COSINE <span class="bm-tag">kosinus (kos)</span></span>
+            <div class="math" style="justify-content:center; font-size:1.02rem;">
+              <span>cos θ =</span>
+              <span class="frac">
+                <span class="num c-adj">adjacent side <span class="bm-tag">sisi bersebelahan</span></span>
+                <span class="den c-hyp">hypotenuse <span class="bm-tag">hipotenus</span></span>
+              </span>
+            </div>
+          </div>
+          <div class="formula-card">
+            <span class="formula-tag pill-ang">TOA · TANGENT <span class="bm-tag">tangen (tan)</span></span>
+            <div class="math" style="justify-content:center; font-size:1.02rem;">
+              <span>tan θ =</span>
+              <span class="frac">
+                <span class="num c-opp">opposite side <span class="bm-tag">sisi bertentangan</span></span>
+                <span class="den c-adj">adjacent side <span class="bm-tag">sisi bersebelahan</span></span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout violet" style="margin-top:16px;">
+          <div class="callout-title">📌 Reminder (p. 111)</div>
+          <span class="mono">sin</span> = <strong>sine</strong> <span class="bm-tag">sinus</span>, &nbsp;
+          <span class="mono">cos</span> = <strong>cosine</strong> <span class="bm-tag">kosinus (kos)</span>, &nbsp;
+          <span class="mono">tan</span> = <strong>tangent</strong> <span class="bm-tag">tangen</span>.
+        </div>
+
+        <!-- Two Key p. 111 Pitfalls & Insights: Complementarity (Ex 2) & Altitude Split (Mind Test 5.1b) -->
+        <div class="grid-equal" style="margin-top:22px;">
+          <!-- Interactive Angle-Swap Complementarity (Example 2, p. 111) -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">🔄 Angle-Swap Complementarity (Example 2)</div>
+              <div style="display:flex; gap:6px;">
+                <button id="ch2-comp-btn-x" class="btn btn-sm btn-primary" type="button">∠x (at P)</button>
+                <button id="ch2-comp-btn-y" class="btn btn-sm btn-secondary" type="button">∠y (at R)</button>
+              </div>
+            </div>
+            <div class="svg-stage">
+              <svg id="svg-ch2-comp" viewBox="0 0 360 190" role="img" aria-label="Right triangle PQR showing sin x equals cos y, cos x equals sin y, and tan x equals 1 over tan y">
+                <rect width="360" height="190" fill="#fffdf8" />
+                <polygon points="65,155 285,155 65,32" fill="rgba(124,58,237,0.08)" />
+                <polyline points="65,141 79,141 79,155" fill="none" stroke="#161b26" stroke-width="2" />
+                <path id="ch2-comp-arc" d="M251,155 A34,34 0 0,1 255.3,138.4 L285,155 Z" fill="rgba(245,158,11,0.35)" stroke="#f59e0b" stroke-width="2" />
+                <line id="ch2-comp-beam" class="animated-beam" x1="285" y1="155" x2="65" y2="93.5" stroke="#f04e45" stroke-width="2" opacity="0.7" />
+                <line id="ch2-comp-opp" x1="65" y1="32" x2="65" y2="155" stroke="#f04e45" stroke-width="5" stroke-linecap="round" />
+                <line id="ch2-comp-adj" x1="65" y1="155" x2="285" y2="155" stroke="#0fa968" stroke-width="5" stroke-linecap="round" />
+                <line x1="65" y1="32" x2="285" y2="155" stroke="#2563eb" stroke-width="5" stroke-linecap="round" />
+                <!-- Double arc at P (x) & single arc at R (y) -->
+                <path d="M259,155 A26,26 0 0,1 262.3,142.3" fill="none" stroke="#b45309" stroke-width="1.6" />
+                <path d="M65,58 A26,26 0 0,0 87.7,44.7" fill="none" stroke="#b45309" stroke-width="1.6" />
+                <text x="50" y="30" font-size="13.5" font-weight="800" fill="#161b26">R</text>
+                <text x="48" y="168" font-size="13.5" font-weight="800" fill="#161b26">Q</text>
+                <text x="294" y="164" font-size="13.5" font-weight="800" fill="#161b26">P</text>
+                <text x="236" y="148" font-size="13" font-weight="800" fill="#b45309">x</text>
+                <text x="74" y="72" font-size="13" font-weight="800" fill="#b45309">y</text>
+                <text x="192" y="84" font-size="12" font-weight="800" fill="#2563eb">Hyp = PR</text>
+                <text id="ch2-comp-ang-lbl" x="175" y="176" text-anchor="middle" font-size="12" font-weight="800" fill="#0fa968">Adj = PQ</text>
+                <text id="ch2-comp-qr-lbl" x="14" y="96" font-size="12" font-weight="800" fill="#f04e45">Opp = QR</text>
+              </svg>
+            </div>
+            <div id="ch2-comp-readout" class="card-soft" style="margin-top:12px; font-size:0.88rem;">
+              <strong>From ∠x (at P):</strong> <span class="mono">sin x = QR/PR</span>, <span class="mono">cos x = PQ/PR</span>, <span class="mono">tan x = QR/PQ</span>.<br />
+              Swapping to <span class="c-ang">∠y</span> flips Opp &amp; Adj ⇒ <span class="mono c-vio">sin x = cos y, cos x = sin y, tan x = 1 / tan y</span>!
+            </div>
+          </div>
+
+          <!-- Interactive Altitude-Split Caution (Mind Test 5.1b, p. 111) -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">⚠️ Altitude-Split Caution (Mind Test 5.1b)</div>
+              <div style="display:flex; gap:6px;">
+                <button id="ch2-alt-btn-x" class="btn btn-sm btn-primary" type="button">∠x in △PQS</button>
+                <button id="ch2-alt-btn-y" class="btn btn-sm btn-secondary" type="button">∠y in △RQS</button>
+              </div>
+            </div>
+            <div class="svg-stage">
+              <svg id="svg-ch2-alt" viewBox="0 0 360 190" role="img" aria-label="Triangle PQR split by perpendicular altitude QS into right-angled triangles PQS and RQS">
+                <rect width="360" height="190" fill="#fffdf8" />
+                <polygon id="ch2-alt-tri-pqs" points="85,155 150,155 150,25" fill="rgba(245,158,11,0.18)" stroke="none" />
+                <polygon id="ch2-alt-tri-rqs" points="150,155 270,155 150,25" fill="rgba(148,163,184,0.08)" stroke="none" />
+                <!-- Outer triangle & altitude QS -->
+                <polygon points="85,155 270,155 150,25" fill="none" stroke="#161b26" stroke-width="2.2" />
+                <line x1="150" y1="25" x2="150" y2="155" stroke="#f04e45" stroke-width="3.5" />
+                <!-- Active side highlights -->
+                <line id="ch2-alt-adj" x1="85" y1="155" x2="150" y2="155" stroke="#0fa968" stroke-width="4.5" stroke-linecap="round" />
+                <line id="ch2-alt-hyp" x1="85" y1="155" x2="150" y2="25" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round" />
+                <!-- 90 deg squares at S -->
+                <polyline points="138,155 138,143 150,143" fill="none" stroke="#161b26" stroke-width="1.8" />
+                <polyline points="150,143 162,143 162,155" fill="none" stroke="#161b26" stroke-width="1.8" />
+                <!-- Caution badge at apex Q -->
+                <rect x="172" y="14" width="112" height="22" rx="11" fill="#fff0ef" stroke="#fac7c3" />
+                <text x="228" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#f04e45">∠PQR ≠ 90°!</text>
+                <!-- Angle labels -->
+                <path d="M108,155 A23,23 0 0,0 95.3,134.4" fill="none" stroke="#b45309" stroke-width="2" />
+                <path d="M104,155 A19,19 0 0,0 93.5,138" fill="none" stroke="#b45309" stroke-width="1.6" />
+                <path d="M246,155 A24,24 0 0,1 253.7,137.4" fill="none" stroke="#b45309" stroke-width="2" />
+                <text x="114" y="146" font-size="12.5" font-weight="800" fill="#b45309">x</text>
+                <text x="234" y="146" font-size="12.5" font-weight="800" fill="#b45309">y</text>
+                <text x="70" y="168" font-size="13" font-weight="800" fill="#161b26">P</text>
+                <text x="145" y="173" font-size="13" font-weight="800" fill="#161b26">S</text>
+                <text x="275" y="168" font-size="13" font-weight="800" fill="#161b26">R</text>
+                <text x="145" y="19" font-size="13" font-weight="800" fill="#161b26">Q</text>
+                <rect x="12" y="14" width="118" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe" />
+                <text id="ch2-alt-badge" x="71" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb">△PQS · Hyp = PQ</text>
+              </svg>
+            </div>
+            <div id="ch2-alt-readout" class="card-soft" style="margin-top:12px; font-size:0.88rem;">
+              <strong>Evaluating ∠x:</strong> Always check the <span class="mono">90°</span> square at <strong>S</strong>! Use right-angled <strong>△PQS</strong> (<span class="c-hyp">Hyp = PQ</span>, <span class="c-opp">Opp = QS</span>, <span class="c-adj">Adj = PS</span>).
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Examples 2, Mind Test 5.1b, 4, 5 -->
+        <div id="example-ch2"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 3: ANGLE IMPACT & TAN = SIN/COS (pp. 112-118)
+         ==================================================================== -->
+    <section id="ch3" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge">Chapter 3 · Brainstorming 2 &amp; Ratio Link (pp. 112–118)</div>
+            <h2>How Changing the Angle Changes the Ratios</h2>
+          </div>
+          <div class="standard-pill">
+            <strong>Learning Standard</strong>
+            Make and verify the conjecture about the impact of changing the size of the angles on sine, cosine and tangent, and determine their values.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Motion Diagram 3: Live 0-90 Angle Sweeper -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">🎛️ Motion Lab 3: Angle Sweeper (0° → 90°)</div>
+              <div style="display:flex; gap:6px;">
+                <button id="btn-sweep-play" class="btn btn-sm btn-primary" type="button">▶ Auto-Sweep</button>
+                <button id="btn-sweep-0" class="btn btn-sm btn-secondary" type="button">0°</button>
+                <button id="btn-sweep-90" class="btn btn-sm btn-secondary" type="button">90°</button>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="svg-sweeper" viewBox="0 0 540 310" role="img" aria-label="Interactive protractor arm sweeping angle from 0 to 90 degrees">
+                <rect width="540" height="310" fill="#fffdf8" />
+                <!-- Quarter Circle Protractor Arc (Origin O = 90, 265, Radius = 210) -->
+                <path d="M300,265 A210,210 0 0,0 90,55" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 4" />
+                <line x1="90" y1="265" x2="320" y2="265" stroke="#cbd5e1" stroke-width="1.5" />
+                <line x1="90" y1="265" x2="90" y2="35" stroke="#cbd5e1" stroke-width="1.5" />
+
+                <!-- Right Triangle inside Protractor (Hypotenuse = 1 unit = 210px) -->
+                <polygon id="sweep-tri" points="90,265 251,265 251,130" fill="rgba(245,158,11,0.12)" />
+                <line id="sweep-adj" x1="90" y1="265" x2="251" y2="265" stroke="#0fa968" stroke-width="5" stroke-linecap="round" />
+                <line id="sweep-opp" x1="251" y1="265" x2="251" y2="130" stroke="#f04e45" stroke-width="5" stroke-linecap="round" />
+                <line id="sweep-hyp" x1="90" y1="265" x2="251" y2="130" stroke="#2563eb" stroke-width="5" stroke-linecap="round" />
+                <polyline id="sweep-rt" points="239,265 239,253 251,253" fill="none" stroke="#161b26" stroke-width="2" />
+                <path id="sweep-arc" d="" fill="rgba(245,158,11,0.34)" stroke="#f59e0b" stroke-width="2" />
+                <circle id="sweep-handle" cx="251" cy="130" r="10" fill="#f59e0b" stroke="#fff" stroke-width="3" style="cursor:grab;" />
+
+                <text id="sweep-ang-txt" x="148" y="252" font-size="14" font-weight="800" fill="#b45309">40°</text>
+                <text x="195" y="184" font-size="12" font-weight="800" fill="#2563eb">Hyp = 1</text>
+
+                <!-- Right Panel: Live Trend Mini-Curves (x from 345 to 515) -->
+                <g transform="translate(345, 32)">
+                  <rect x="0" y="0" width="175" height="245" rx="12" fill="#f8fafc" stroke="#e2e8f0" />
+                  <text x="12" y="22" font-size="12" font-weight="800" fill="#161b26">Live Ratio Curves (0°–90°)</text>
+                  <!-- Axes -->
+                  <line x1="22" y1="210" x2="160" y2="210" stroke="#94a3b8" stroke-width="1.5" />
+                  <line x1="22" y1="42" x2="22" y2="210" stroke="#94a3b8" stroke-width="1.5" />
+                  <text x="10" y="54" font-size="10" fill="#64748b">1</text>
+                  <text x="10" y="213" font-size="10" fill="#64748b">0</text>
+                  <text x="145" y="225" font-size="10" fill="#64748b">90°</text>
+                  <!-- Curves (drawn by JS) -->
+                  <path id="curve-sin" d="" fill="none" stroke="#f04e45" stroke-width="2.5" />
+                  <path id="curve-cos" d="" fill="none" stroke="#0fa968" stroke-width="2.5" />
+                  <path id="curve-tan" d="" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4 3" />
+                  <line id="curve-cursor" x1="80" y1="42" x2="80" y2="210" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <circle id="dot-sin" cx="80" cy="120" r="4.5" fill="#f04e45" />
+                  <circle id="dot-cos" cx="80" cy="120" r="4.5" fill="#0fa968" />
+                  <circle id="dot-tan" cx="80" cy="120" r="4.5" fill="#f59e0b" />
+                  <text x="24" y="238" font-size="10.5" font-weight="700" fill="#f04e45">● sin</text>
+                  <text x="68" y="238" font-size="10.5" font-weight="700" fill="#0fa968">● cos</text>
+                  <text x="115" y="238" font-size="10.5" font-weight="700" fill="#b45309">● tan</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="controls-bar">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span>Drag Protractor Handle or Slide Angle θ</span>
+                  <span class="mono c-ang" id="sweep-slider-val">40°</span>
+                </div>
+                <input id="sweep-slider" type="range" min="0" max="90" step="1" value="40" />
+              </div>
+            </div>
+
+            <div class="gauge-list">
+              <div class="gauge-item">
+                <div class="gauge-top">
+                  <span class="c-opp">sin θ (increases → 1)</span>
+                  <span class="mono c-opp" id="sweep-sin-val">0.6428</span>
+                </div>
+                <div class="gauge-track"><div id="sweep-sin-bar" class="gauge-bar sin" style="width:64%"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-top">
+                  <span class="c-adj">cos θ (decreases → 0)</span>
+                  <span class="mono c-adj" id="sweep-cos-val">0.7660</span>
+                </div>
+                <div class="gauge-track"><div id="sweep-cos-bar" class="gauge-bar cos" style="width:77%"></div></div>
+              </div>
+              <div class="gauge-item">
+                <div class="gauge-top">
+                  <span class="c-ang">tan θ = sin θ / cos θ (increases → ∞)</span>
+                  <span class="mono c-ang" id="sweep-tan-val">0.8391</span>
+                </div>
+                <div class="gauge-track"><div id="sweep-tan-bar" class="gauge-bar tan" style="width:28%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unit-Hypotenuse tan = sin/cos proof + Conjecture box -->
+          <div class="card">
+            <h3>The Secret Link: tan θ = <span class="frac"><span class="num c-opp">sin θ</span><span class="den c-adj">cos θ</span></span></h3>
+            <p>
+              Look at a right-angled triangle whose hypotenuse is exactly <span class="c-hyp mono">1</span> (textbook p. 115):
+            </p>
+            <div class="svg-stage" style="margin-bottom:14px;">
+              <svg id="svg-unit-tan" viewBox="0 0 400 205" role="img" aria-label="Unit hypotenuse triangle proving tan theta equals sin theta divided by cos theta">
+                <rect width="400" height="205" fill="#fffdf8" />
+                <polygon points="70,165 305,165 70,40" fill="rgba(124,58,237,0.06)" />
+                <polyline points="70,149 86,149 86,165" fill="none" stroke="#161b26" stroke-width="2" />
+                <line x1="70" y1="40" x2="70" y2="165" stroke="#f04e45" stroke-width="4.5" />
+                <line x1="70" y1="165" x2="305" y2="165" stroke="#0fa968" stroke-width="4.5" />
+                <line x1="70" y1="40" x2="305" y2="165" stroke="#2563eb" stroke-width="4.5" />
+                <path d="M268,165 A37,37 0 0,0 272.3,147.6" fill="rgba(245,158,11,0.35)" stroke="#f59e0b" stroke-width="2" />
+                <text x="52" y="42" font-size="14" font-weight="800">R</text>
+                <text x="52" y="172" font-size="14" font-weight="800">P</text>
+                <text x="314" y="172" font-size="14" font-weight="800">Q</text>
+                <text x="252" y="156" font-size="14" font-weight="800" fill="#b45309">θ</text>
+                <text x="200" y="92" font-size="13" font-weight="800" fill="#2563eb">Hypotenuse = 1</text>
+                <text x="14" y="106" font-size="13" font-weight="800" fill="#f04e45">x = sin θ</text>
+                <text x="155" y="188" font-size="13" font-weight="800" fill="#0fa968">y = cos θ</text>
+              </svg>
+            </div>
+            <div class="card-soft" style="margin-bottom:14px;">
+              <div class="math" style="justify-content:center; font-size:1rem;">
+                <span>sin θ = <span class="frac"><span class="num c-opp">x</span><span class="den c-hyp">1</span></span> = <span class="c-opp">x</span>,&nbsp;&nbsp;</span>
+                <span>cos θ = <span class="frac"><span class="num c-adj">y</span><span class="den c-hyp">1</span></span> = <span class="c-adj">y</span>&nbsp;&nbsp;⇒&nbsp;&nbsp;</span>
+                <span>tan θ = <span class="frac"><span class="num c-opp">x</span><span class="den c-adj">y</span></span> = <span class="frac"><span class="num c-opp">sin θ</span><span class="den c-adj">cos θ</span></span></span>
+              </div>
+            </div>
+
+            <div class="callout tip" style="margin-bottom:0;">
+              <div class="callout-title">📌 Brainstorming 2 Summary (p. 113)</div>
+              As acute angle <span class="c-ang mono">θ</span> gets larger (<span class="mono">0° → 90°</span>):<br />
+              • <span class="c-opp">sin θ</span> increases toward <strong>1</strong> (<span class="mono">sin 0° = 0, sin 90° = 1</span>)<br />
+              • <span class="c-adj">cos θ</span> decreases toward <strong>0</strong> (<span class="mono">cos 0° = 1, cos 90° = 0</span>)<br />
+              • <span class="c-ang">tan θ</span> increases without bound (<span class="mono">tan 0° = 0, tan 90° = ∞</span>)
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Examples 6, 7, 8, 9, 10 -->
+        <div id="example-ch3"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         QUIZ CHECKPOINT 1 (8 Questions)
+         ==================================================================== -->
+    <section id="quiz-1" class="section quiz-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge" style="background:var(--violet-soft); color:var(--violet); border-color:var(--violet-border);">Checkpoint Quiz 1 · 8 Questions</div>
+            <h2>Test Your Understanding: Sides, Ratios &amp; Relationships</h2>
+          </div>
+          <div class="standard-pill">
+            <strong>Mastery Goal</strong>
+            Score 6/8 or higher to unlock the Celebration Confetti! Hints and full step-by-step solutions are built in.
+          </div>
+        </div>
+        <div id="quiz-1-container"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 4: SPECIAL ANGLES 30°, 45°, 60° (pp. 119-120)
+         ==================================================================== -->
+    <section id="ch4" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge">Chapter 4 · Textbook pp. 119–120</div>
+            <h2>Special Angles (30°, 45°, 60°) Without a Calculator</h2>
+          </div>
+          <div class="standard-pill">
+            <strong>Learning Standard</strong>
+            Determine the values of sine, cosine and tangent of 30°, 45° and 60° angles without using a calculator.
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Motion Diagram 4: Special Angles Origami Lab -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">✂️ Motion Lab 4: Origami Proof Lab</div>
+              <div class="tab-group" id="origami-shape-tabs">
+                <button class="tab-btn active" data-shape="equi" type="button">30° &amp; 60° (Equilateral)</button>
+                <button class="tab-btn" data-shape="isos" type="button">45° (Isosceles)</button>
+              </div>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="svg-origami" viewBox="0 0 500 280" role="img" aria-label="Animated geometric proof of special angles 30, 45, and 60 degrees"></svg>
+            </div>
+
+            <div class="controls-bar">
+              <span style="font-weight:800; font-size:0.85rem;">Proof Step:</span>
+              <button class="btn btn-sm btn-primary origami-step-btn" data-step="1" type="button">1. Start Shape</button>
+              <button class="btn btn-sm btn-secondary origami-step-btn" data-step="2" type="button">2. Cut / Fold</button>
+              <button class="btn btn-sm btn-secondary origami-step-btn" data-step="3" type="button">3. Pythagoras Height</button>
+            </div>
+            <p id="origami-caption" style="margin:10px 0 0; font-size:0.9rem; color:var(--ink-muted); font-weight:600;"></p>
+          </div>
+
+          <!-- Interactive Exact Values Table + Surd Tip -->
+          <div class="card">
+            <h3>Interactive Exact Values Table</h3>
+            <p style="font-size:0.92rem; color:var(--ink-muted);">
+              Click any cell below to highlight the matching ratio on the Origami Proof diagram!
+            </p>
+            <table class="special-table" id="special-table">
+              <thead>
+                <tr>
+                  <th>Ratio \ θ</th>
+                  <th>30°</th>
+                  <th>45°</th>
+                  <th>60°</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>sin θ</th>
+                  <td class="cell-btn" data-angle="30" data-fn="sin"><span class="frac"><span class="num">1</span><span class="den">2</span></span></td>
+                  <td class="cell-btn" data-angle="45" data-fn="sin"><span class="frac"><span class="num">1</span><span class="den"><span class="surd"><span>2</span></span></span></span></td>
+                  <td class="cell-btn" data-angle="60" data-fn="sin"><span class="frac"><span class="num"><span class="surd"><span>3</span></span></span><span class="den">2</span></span></td>
+                </tr>
+                <tr>
+                  <th>cos θ</th>
+                  <td class="cell-btn" data-angle="30" data-fn="cos"><span class="frac"><span class="num"><span class="surd"><span>3</span></span></span><span class="den">2</span></span></td>
+                  <td class="cell-btn" data-angle="45" data-fn="cos"><span class="frac"><span class="num">1</span><span class="den"><span class="surd"><span>2</span></span></span></span></td>
+                  <td class="cell-btn" data-angle="60" data-fn="cos"><span class="frac"><span class="num">1</span><span class="den">2</span></span></td>
+                </tr>
+                <tr>
+                  <th>tan θ</th>
+                  <td class="cell-btn" data-angle="30" data-fn="tan"><span class="frac"><span class="num">1</span><span class="den"><span class="surd"><span>3</span></span></span></span></td>
+                  <td class="cell-btn" data-angle="45" data-fn="tan">1</td>
+                  <td class="cell-btn" data-angle="60" data-fn="tan"><span class="surd"><span>3</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div id="special-cell-readout" class="callout violet" style="margin-top:14px;">
+              <div class="callout-title">🔍 Selected Ratio</div>
+              <span id="special-readout-text">Click any cell in the table to see why it equals that exact surd!</span>
+            </div>
+
+            <div class="callout tip" style="margin-bottom:0;">
+              <div class="callout-title">✨ Bulletin &amp; Tips: Rationalising Surds (p. 119)</div>
+              <div class="math" style="font-size:0.95rem;">
+                <span>A <strong>surd</strong> (<span class="surd"><span>2</span></span>, <span class="surd"><span>3</span></span>) is an irrational root.&nbsp;</span>
+                <span><span class="frac"><span class="num">2</span><span class="den"><span class="surd"><span>2</span></span></span></span> × <span class="frac"><span class="num"><span class="surd"><span>2</span></span></span><span class="den"><span class="surd"><span>2</span></span></span></span> = <span class="frac"><span class="num">2<span class="surd"><span>2</span></span></span><span class="den">2</span></span> = <span class="surd"><span>2</span></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Example 11 (a-e) -->
+        <div id="example-ch4"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 5: DEGREES, MINUTES & SMART FINGER CALCULATOR (pp. 120-122)
+         ==================================================================== -->
+    <section id="ch5" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge">Chapter 5 · Textbook pp. 120–122</div>
+            <h2>Degrees, Minutes &amp; "Smart Finger" Calculator</h2>
+          </div>
+          <div class="standard-pill">
+            <strong>Learning Standard</strong>
+            Perform calculations involving sine, cosine and tangent, and find acute angles using a scientific calculator.
+          </div>
+        </div>
+
+        <div class="dms-grid">
+          <!-- Motion Diagram 5A: DMS <-> Decimal Live Converter -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">⏱️ Motion Lab 5A: DMS ↔ Decimal Converter</div>
+              <span class="pill-ang mono">1° = 60' · 1' = 60''</span>
+            </div>
+
+            <p style="font-size:0.9rem; color:var(--ink-muted);">
+              Angles work just like clock time! Edit either side or try Example 12 presets:
+            </p>
+
+            <div class="card-soft" style="margin-bottom:12px;">
+              <div style="font-weight:800; font-size:0.84rem; margin-bottom:6px;">Decimal Degrees → Degrees &amp; Minutes</div>
+              <div class="input-row">
+                <input id="dms-dec-in" class="num-input" type="number" step="0.1" min="0" max="89.99" value="30.2" />
+                <span class="mono">°  =</span>
+                <span id="dms-out-str" class="pill-ang mono" style="font-size:1rem;">30° 12'</span>
+              </div>
+              <div id="dms-steps-1" class="mono" style="font-size:0.82rem; margin-top:8px; color:var(--ink-muted);">
+                30° + (0.2 × 60)' = 30° + 12' = 30° 12'
+              </div>
+            </div>
+
+            <div class="card-soft" style="margin-bottom:12px;">
+              <div style="font-weight:800; font-size:0.84rem; margin-bottom:6px;">Degrees &amp; Minutes → Decimal Degrees</div>
+              <div class="input-row">
+                <input id="dms-deg-in" class="num-input" style="width:74px;" type="number" min="0" max="89" value="43" />
+                <span class="mono">°</span>
+                <input id="dms-min-in" class="num-input" style="width:74px;" type="number" min="0" max="59" value="30" />
+                <span class="mono">'  =</span>
+                <span id="dec-out-str" class="pill-hyp mono" style="font-size:1rem;">43.5°</span>
+              </div>
+              <div id="dms-steps-2" class="mono" style="font-size:0.82rem; margin-top:8px; color:var(--ink-muted);">
+                43° + (30 ÷ 60)° = 43° + 0.5° = 43.5°
+              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary dms-preset" data-dec="30.2" data-d="43" data-m="30" type="button">Ex 12 (30.2° / 43°30')</button>
+              <button class="btn btn-sm btn-secondary dms-preset" data-dec="37.8" data-d="65" data-m="54" type="button">Mind Test 5.1f</button>
+            </div>
+          </div>
+
+          <!-- Motion Diagram 5B: Smart Finger Calculator Simulator -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">🧮 Motion Lab 5B: Smart Finger Calculator</div>
+              <span class="pill-vio" id="calc-mode-pill">DEG MODE</span>
+            </div>
+
+            <div class="calc-shell">
+              <div class="calc-brand">
+                <span>SMART FINGER fx-3</span>
+                <span id="calc-shift-ind" style="color:#fbbf24; opacity:0;">SHIFT</span>
+              </div>
+              <div class="calc-screen">
+                <div class="calc-expr" id="calc-expr">sin 45° 6'</div>
+                <div class="calc-res" id="calc-res">0.7083</div>
+              </div>
+              <div class="calc-keys" id="calc-keys">
+                <button class="calc-key shift" data-key="SHIFT" type="button">SHIFT</button>
+                <button class="calc-key fn" data-key="sin" type="button">sin</button>
+                <button class="calc-key fn" data-key="cos" type="button">cos</button>
+                <button class="calc-key fn" data-key="tan" type="button">tan</button>
+                <button class="calc-key ac" data-key="AC" type="button">AC</button>
+
+                <button class="calc-key" data-key="7" type="button">7</button>
+                <button class="calc-key" data-key="8" type="button">8</button>
+                <button class="calc-key" data-key="9" type="button">9</button>
+                <button class="calc-key fn" data-key="DMS" type="button">° ' "</button>
+                <button class="calc-key fn" data-key="DEL" type="button">DEL</button>
+
+                <button class="calc-key" data-key="4" type="button">4</button>
+                <button class="calc-key" data-key="5" type="button">5</button>
+                <button class="calc-key" data-key="6" type="button">6</button>
+                <button class="calc-key" data-key="0" type="button">0</button>
+                <button class="calc-key" data-key="." type="button">.</button>
+
+                <button class="calc-key" data-key="1" type="button">1</button>
+                <button class="calc-key" data-key="2" type="button">2</button>
+                <button class="calc-key" data-key="3" type="button">3</button>
+                <button class="calc-key eq" style="grid-column: span 2;" data-key="=" type="button">=</button>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <div style="font-size:0.82rem; font-weight:800; margin-bottom:6px;">▶ Play Textbook Calculator Demos (Ex 13 &amp; Ex 14):</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-secondary calc-demo" data-demo="ex13a" type="button">sin 45° 6'</button>
+                <button class="btn btn-sm btn-secondary calc-demo" data-demo="ex13b" type="button">cos 20.7°</button>
+                <button class="btn btn-sm btn-secondary calc-demo" data-demo="ex14a" type="button">sin⁻¹ 0.8377</button>
+                <button class="btn btn-sm btn-secondary calc-demo" data-demo="ex14b" type="button">cos⁻¹ 0.7021</button>
+                <button class="btn btn-sm btn-secondary calc-demo" data-demo="ex14c" type="button">tan⁻¹ 2.4876</button>
+              </div>
+            </div>
+
+            <div id="calc-rounding-note" class="callout" style="margin-top:12px; margin-bottom:0;">
+              <div class="callout-title">🔔 Reminder: Rounding Seconds (p. 121)</div>
+              If the unit of second is <strong>30'' or more</strong>, add <strong>+1'</strong> to minutes! E.g. <span class="mono">56° 53' 52.93'' → 56° 54'</span>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 6: 2D REAL-WORLD SCENES & 3D ROTATABLE LAB (pp. 122-127)
+         ==================================================================== -->
+    <section id="ch6" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge">Chapter 6 · Problem Solving &amp; 3D Geometry (pp. 122–127)</div>
+            <h2>Real-World 2D Scenes &amp; Interactive 3D Viewer</h2>
+          </div>
+          <div class="standard-pill">
+            <strong>Learning Standard</strong>
+            Solve problems involving sine, cosine and tangent in 2D real-world situations and 3D solids.
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <!-- Motion Diagram 6A: 2D Real-World Scene Lab -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">🏙️ Motion Lab 6A: 2D Real-World Scenes</div>
+              <div class="tab-group" id="scene2d-tabs">
+                <button class="tab-btn active" data-scene="elev" type="button">Elevation</button>
+                <button class="tab-btn" data-scene="dep" type="button">Depression</button>
+                <button class="tab-btn" data-scene="pole" type="button">45° Clinometer</button>
+              </div>
+            </div>
+            <div class="svg-stage">
+              <svg id="svg-scene2d" viewBox="0 0 500 290" role="img" aria-label="Interactive 2D trigonometry problems for elevation, depression, and pole height"></svg>
+            </div>
+            <div class="controls-bar">
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span id="scene2d-s1-lbl">Angle of Elevation</span>
+                  <span class="mono c-ang" id="scene2d-s1-val">55°</span>
+                </div>
+                <input id="scene2d-s1" type="range" min="20" max="75" value="55" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span id="scene2d-s2-lbl">Sight Distance</span>
+                  <span class="mono c-hyp" id="scene2d-s2-val">145 m</span>
+                </div>
+                <input id="scene2d-s2" type="range" min="60" max="240" value="145" />
+              </div>
+            </div>
+            <div id="scene2d-math" class="callout info" style="margin-top:12px; margin-bottom:0;"></div>
+          </div>
+
+          <!-- Motion Diagram 6B: Interactive 3D Rotatable Cuboid & Pyramid Viewer -->
+          <div class="lab-card">
+            <div class="lab-header">
+              <div class="lab-title">🧊 Motion Lab 6B: 3D Triangle Hunter</div>
+              <div class="tab-group" id="viewer3d-tabs">
+                <button class="tab-btn active" data-model="cuboid" type="button">Cuboid (Ex 15)</button>
+                <button class="tab-btn" data-model="pyramid" type="button">Pyramid (5.1i Q4)</button>
+              </div>
+            </div>
+            <div class="viewer-3d-wrap">
+              <canvas id="canvas-3d" width="520" height="360"></canvas>
+              <div class="viewer-3d-hint">🖱️ Drag to rotate 3D solid</div>
+            </div>
+            <div class="controls-bar">
+              <button class="btn btn-sm btn-secondary viewer3d-step" data-step="0" type="button">Full 3D Solid</button>
+              <button class="btn btn-sm btn-primary viewer3d-step" data-step="1" type="button">Step 1: Base △</button>
+              <button class="btn btn-sm btn-secondary viewer3d-step" data-step="2" type="button">Step 2: Vertical △</button>
+              <button id="btn-3d-auto" class="btn btn-sm btn-secondary" type="button">⟳ Auto-Spin: On</button>
+            </div>
+            <div id="viewer3d-math" class="callout violet" style="margin-top:12px; margin-bottom:0;"></div>
+          </div>
+        </div>
+
+        <!-- Worked Example 15 (Ladder + Cuboid) -->
+        <div id="example-ch6"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         QUIZ CHECKPOINT 2 (8 Questions)
+         ==================================================================== -->
+    <section id="quiz-2" class="section quiz-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge" style="background:var(--violet-soft); color:var(--violet); border-color:var(--violet-border);">Checkpoint Quiz 2 · 8 Questions</div>
+            <h2>Mastery Challenge: Special Angles, Calculator &amp; 2D/3D</h2>
+          </div>
+          <div class="standard-pill">
+            <strong>Final Boss Challenge</strong>
+            Apply exact surds, DMS conversions, rounding rules, and 2D/3D problem solving!
+          </div>
+        </div>
+        <div id="quiz-2-container"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER FINALE: CONCEPT MAP & SELF-REFLECT CHECKLIST (p. 126)
+         ==================================================================== -->
+    <section id="summary" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="chapter-badge">Chapter Summary · Textbook p. 126</div>
+            <h2>Concept Map &amp; Self-Reflect Checklist</h2>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <!-- Visual Concept Map -->
+          <div class="card">
+            <h3 style="text-align:center; margin-bottom:18px;">🗺️ Chapter 5 Concept Map</h3>
+            <div class="concept-map">
+              <div class="cm-node" style="background:var(--surface-warm);">
+                <strong>Right-Angled Triangle</strong><br />
+                <span class="pill-opp">Opposite</span> · <span class="pill-adj">Adjacent</span> · <span class="pill-hyp">Hypotenuse</span>
+              </div>
+              <div class="cm-arrow"></div>
+              <div class="cm-node root">
+                <strong>Trigonometric Ratios</strong><br />
+                <span style="font-size:0.84rem; opacity:0.9;">sin θ = Opp/Hyp &nbsp;|&nbsp; cos θ = Adj/Hyp &nbsp;|&nbsp; tan θ = Opp/Adj</span>
+              </div>
+              <div class="cm-arrow"></div>
+              <div class="cm-node" style="width:100%; background:var(--adj-soft); border-color:var(--adj-border);">
+                <strong>When acute angle θ increases (0° → 90°):</strong><br />
+                • <span class="c-opp">sin θ</span> increases (<span class="mono">0 → 1</span>) &nbsp;&nbsp;
+                • <span class="c-ang">tan θ</span> increases (<span class="mono">0 → ∞</span>)<br />
+                • <span class="c-adj">cos θ</span> decreases (<span class="mono">1 → 0</span>)
+              </div>
+              <div class="grid-3" style="width:100%;">
+                <div class="cm-node" style="font-size:0.82rem; background:var(--violet-soft); border-color:var(--violet-border);">
+                  <strong>Special Angles</strong><br />
+                  30°, 45°, 60°<br />(Surds: √2, √3)
+                </div>
+                <div class="cm-node" style="font-size:0.82rem; background:var(--hyp-soft); border-color:var(--hyp-border);">
+                  <strong>DMS &amp; Inverse</strong><br />
+                  1° = 60', 1' = 60''<br />sin⁻¹, cos⁻¹, tan⁻¹
+                </div>
+                <div class="cm-node" style="font-size:0.82rem; background:var(--ang-soft); border-color:var(--ang-border);">
+                  <strong>2D &amp; 3D Apps</strong><br />
+                  Elevation, Depression,<br />Cuboids &amp; Pyramids
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Self-Reflect Checklist -->
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h3 style="margin:0;">✅ Self-Reflect: At the end of this chapter, I can:</h3>
+              <span id="reflect-score" class="pill-adj mono">0 / 7 Ready</span>
+            </div>
+            <div id="reflect-list" class="reflect-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chapter 1 Video Explainer Lightbox Modal -->
+  <div id="ch1-video-modal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="ch1-modal-title" hidden>
+    <div class="video-modal-backdrop" id="ch1-video-backdrop"></div>
+    <div class="video-modal-dialog">
+      <div class="video-modal-head">
+        <div>
+          <span class="pill-vio mono" style="margin-right:8px;">1:34 HD · Voiceover + SFX</span>
+          <strong id="ch1-modal-title">Chapter 1: Opposite, Adjacent &amp; Hypotenuse</strong>
+        </div>
+        <button id="btn-close-ch1-video" class="btn btn-sm btn-secondary" type="button" aria-label="Close video">✕ Close</button>
+      </div>
+      <div class="video-frame">
+        <video id="ch1-video" controls preload="metadata" poster="assets/chapter1-poster.png">
+          <source src="assets/chapter1-explainer.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+      </div>
+      <div class="video-chapters" id="ch1-video-chapters">
+        <span style="font-size:0.82rem; font-weight:800; color:var(--ink-muted);">Jump to Scene:</span>
+        <button type="button" class="btn btn-sm btn-primary ch-jump active" data-time="0">0:00 Towers Hook</button>
+        <button type="button" class="btn btn-sm btn-secondary ch-jump" data-time="15">0:15 Hypotenuse</button>
+        <button type="button" class="btn btn-sm btn-secondary ch-jump" data-time="29">0:29 Angle Swap</button>
+        <button type="button" class="btn btn-sm btn-secondary ch-jump" data-time="61">1:01 Rotated Triangles</button>
+        <button type="button" class="btn btn-sm btn-secondary ch-jump" data-time="79">1:19 Recap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 2 Video Explainer Lightbox Modal -->
+  <div id="ch2-video-modal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="ch2-modal-title" hidden>
+    <div class="video-modal-backdrop" id="ch2-video-backdrop"></div>
+    <div class="video-modal-dialog">
+      <div class="video-modal-head">
+        <div>
+          <span class="pill-vio mono" style="margin-right:8px;">2:01 HD · Voiceover + SFX</span>
+          <strong id="ch2-modal-title">Chapter 2: Sine, Cosine &amp; Tangent</strong>
+        </div>
+        <button id="btn-close-ch2-video" class="btn btn-sm btn-secondary" type="button" aria-label="Close video">✕ Close</button>
+      </div>
+      <div class="video-frame">
+        <video id="ch2-video" controls preload="metadata" poster="assets/chapter2-poster.png">
+          <source src="assets/chapter2-explainer.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+      </div>
+      <div class="video-chapters" id="ch2-video-chapters">
+        <span style="font-size:0.82rem; font-weight:800; color:var(--ink-muted);">Jump to Scene:</span>
+        <button type="button" class="btn btn-sm btn-primary ch-jump active" data-time="0">0:00 Scaling Hook</button>
+        <button type="button" class="btn btn-sm btn-secondary ch-jump" data-time="17">0:17 SOH-CAH-TOA</button>
+        <button type="button" class="btn btn-sm btn-secondary ch-jump" data-time="35">0:35 Nested Proof</button>
+        <button type="button" class="btn btn-sm btn-secondary ch-jump" data-time="66">1:06 Worked Examples</button>
+        <button type="button" class="btn btn-sm btn-secondary ch-jump" data-time="100">1:40 Recap</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <strong>Skyline Lab</strong> · Built from Form 3 Mathematics (KSSM) Chapter 5: Trigonometric Ratios (pp. 106–127).<br />
+    Works 100% offline directly in any modern browser.
+  </footer>
+
+  <!-- Classic defer scripts for zero-install file:/// compatibility -->
+  <script defer src="js/audio-confetti.js"></script>
+  <script defer src="js/diagrams.js"></script>
+  <script defer src="js/examples.js"></script>
+  <script defer src="js/quizzes.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

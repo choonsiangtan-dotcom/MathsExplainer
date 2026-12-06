@@ -1,0 +1,16 @@
+# Dependencies & virtual environments
+node_modules/
+.tts-venv/
+__pycache__/
+*.pyc
+
+# Remotion build & temporary QA outputs
+*/build/
+*/out/
+assets/qa/
+assets/qa_*/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.log
